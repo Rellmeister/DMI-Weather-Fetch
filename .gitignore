@@ -1,0 +1,7 @@
+# Your own point and the downloaded results stay on your computer.
+settings.json
+dmi_forecast*.json
+dmi_selected_run.json
+*.json.tmp
+wgrib2/
+__pycache__/

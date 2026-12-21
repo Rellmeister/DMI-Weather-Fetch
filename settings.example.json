@@ -1,0 +1,10 @@
+{
+  "_note": "Copy this file to settings.json and put in your own point. Example point: Copenhagen City Hall Square. / Kopiera till settings.json och skriv in din egen punkt.",
+  "latitude": 55.6761,
+  "longitude": 12.5683,
+  "wgrib2": "wgrib2",
+  "output": "dmi_forecast.json",
+  "max_hours": null,
+  "parallel_downloads": 12,
+  "forecast_workers": 6
+}
