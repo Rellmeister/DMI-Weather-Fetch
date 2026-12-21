@@ -99,7 +99,7 @@ Nederbörd och solinstrålning räknas ut som skillnaden mot föregående timme.
 
 1. **GRIB-filerna i stället för DMI:s punkt-API.** DMI har ett API där man kan fråga efter en punkt (`forecastedr`). Det gav felkoderna 413 (frågan var för stor) och 429 (för många frågor, tjänsten är överbelastad). GRIB-filerna ligger öppet och har fungerat stabilt.
 2. **Innehållsförteckning plus delhämtning (HTTP Range) i stället för hela filer.** Hela filerna provades först och övergavs. Nu hämtas bara de fält som behövs, och det sparar cirka 70 % av datamängden.
-3. **wgrib2 i stället för ecCodes.** ecCodes är ett annat program som läser GRIB. De två provades mot varandra i september 2026 och gav identiska värden. wgrib2 valdes efter prestandaprovet. Ett wgrib2-anrop läser alla fält för en prognostimme på en gång.
+3. **wgrib2 i stället för ecCodes.** ecCodes är ett annat program som läser GRIB. De två provades mot varandra i september 2026 och gav identiska värden, men en hel hämtning tog **cirka 45 minuter med ecCodes och cirka 5 minuter med wgrib2**. Det är wgrib2 som gör hämtningen användbar i praktiken. Ett wgrib2-anrop läser alla fält för en prognostimme på en gång.
 4. **Hämtning direkt i Python i stället för programmet aria2.** Båda provades. Python-vägen behöver inget extra program.
 5. **12 samtidiga delhämtningar och 6 prognostimmar parallellt.** 8, 12 och 16 samtidiga hämtningar provades, och 12 valdes. Du kan ändra antalet i `settings.json` om din lina är långsam.
 6. **Bara en körning där hela nästa dygn finns.** DMI publicerar filerna en i taget. Katalogen och filerna kan dessutom vara några sekunder osynkade, så varje obligatorisk timme får tre försök. Timmar efter +24 är en bonus: saknas en sådan används körningen ändå.
@@ -184,7 +184,7 @@ Top level: run info, your point, and `grid_point` (grid point used and distance 
 
 1. **GRIB files instead of DMI's point API** (`forecastedr`). The API returned 413 (request too large) and 429 (too many requests, overloaded). The GRIB files are open and have been stable.
 2. **Table of contents + HTTP Range instead of whole files.** Whole files were tried first and dropped. About 70 % less data.
-3. **wgrib2 instead of ecCodes.** Compared side by side in Sept 2026 with identical values. wgrib2 was chosen after the performance test. One call reads all fields of a forecast hour.
+3. **wgrib2 instead of ecCodes.** Compared side by side in Sept 2026 with identical values, but a full fetch took **about 45 minutes with ecCodes and about 5 minutes with wgrib2**. wgrib2 is what makes this practical. One call reads all fields of a forecast hour.
 4. **Plain Python downloads instead of aria2.** Both were tried. Python needs no extra program.
 5. **12 parallel Range requests, 6 forecast hours in parallel.** 8, 12 and 16 were tried, and 12 was chosen. Adjustable in `settings.json`.
 6. **Only a run where the whole next day is available.** DMI publishes file by file, and catalogue and storage can be seconds out of sync, so each required hour gets three tries. Hours after +24 are a bonus: a missing one does not reject the run.
